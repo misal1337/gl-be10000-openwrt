@@ -1,7 +1,7 @@
 name: build
 # NeoPhoenix for the Slate 7 Pro is built from the Beryl 7 repository's source
 # (one source, one image per router): SOURCE names its branch or tag. A tag here makes
-# a draft release with the Slate 7 Pro image.
+# a draft pre-release with the Slate 7 Pro image (the routers' updater skips pre-releases).
 on:
   push:
     tags: [ "v*" ]
@@ -83,7 +83,7 @@ jobs:
           changes=$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME")
           sed -e "s|__SHA256__|$sha|" -e "s|__OPENWRT__|$(cat src/out/OPENWRT)|" docs/release-notes.md > notes.md
           awk -v c="${changes:-See the commit history.}" '{ if ($0 == "__CHANGES__") print c; else print }' notes.md > notes2.md
-          gh release create "$GITHUB_REF_NAME" --draft --title "NeoPhoenix $GITHUB_REF_NAME for the Slate 7 Pro (GL-BE10000)" \
+          gh release create "$GITHUB_REF_NAME" --draft --prerelease --title "NeoPhoenix $GITHUB_REF_NAME for the Slate 7 Pro (GL-BE10000)" \
             --notes-file notes2.md src/out/slate7pro-neophoenix-sysupgrade.bin src/out/SHA256SUMS
 
   # the web UI and backends on OpenWrt x86-64 in QEMU, as for the Beryl 7

@@ -15,9 +15,10 @@ The Slate 7 Pro has the Beryl 7's processor and ports, so it runs the same NeoPh
 - After installing, the Wi-Fi networks are **"Slate 2.4G"**, **"Slate 5.0G"** and **"Slate 6G"**, without a password (6 GHz uses Enhanced Open, which is encrypted). Set a password after logging in.
 - **2.5G WAN and 2.5G LAN**, the **USB-C 3.0 port** for 4G/5G modems, phone tethering, USB Ethernet adapters and drives
 - The fan is controlled by the router's temperature
+- **The touchscreen** shows the screens of [blogic's glinet-panel-ui](https://github.com/blogic/glinet-panel-ui) (traffic, Wi-Fi, clients and more). OpenWrt 25.12 has no driver for this panel and its touch controller, so NeoPhoenix drives them itself. **Not yet tried on a real Slate 7 Pro**: if the screen stays dark or touch is wrong, please open an issue with the output of `logread | grep neophoenix-panel`. To turn it off: `/etc/init.d/neophoenix-panel disable; /etc/init.d/neophoenix-panel stop`.
 
 ### Not yet
-- **The touchscreen stays dark.** Its drivers need a newer Linux kernel than this firmware's OpenWrt 25.12 has; it is planned.
+- NeoPhoenix's own screens (ISP logos, VPN status) on the touchscreen.
 - Wi-Fi 7 Multi-Link Operation (MLO) is not set up by the web interface.
 
 ## Install
