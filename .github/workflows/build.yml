@@ -1,0 +1,114 @@
+name: build
+# NeoPhoenix for the Slate 7 Pro is built from the Beryl 7 repository's source
+# (one source, one image per router): SOURCE names its branch or tag. A tag here makes
+# a draft release with the Slate 7 Pro image.
+on:
+  push:
+    tags: [ "v*" ]
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  OPENWRT: "25.12.6"
+  DEVICE: slate7pro
+jobs:
+  firmware:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - name: Source
+        run: echo "SOURCE_REF=$(tr -d '[:space:]' < SOURCE)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v5
+        with:
+          repository: misal1337/gl-mt3600be-openwrt
+          ref: ${{ env.SOURCE_REF }}
+          path: src
+          fetch-depth: 0
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/powershell /usr/share/swift /usr/local/share/chromium
+          sudo docker image prune -af >/dev/null 2>&1 || true
+          df -h / | tail -n 1
+      - name: Build tools
+        run: |
+          # not needed here, and refused (403) at times
+          sudo grep -rl packages.microsoft.com /etc/apt/sources.list.d | xargs -r sudo rm -f; printf 'Acquire::Retries "4";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' | sudo tee /etc/apt/apt.conf.d/99ci >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential clang flex bison g++ gawk gcc-multilib \
+            gettext git libncurses-dev libssl-dev python3-setuptools rsync swig unzip zlib1g-dev \
+            file wget zstd libelf-dev cmake libjson-c-dev nodejs device-tree-compiler
+      - name: Restore build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: src/work
+          key: work-${{ env.OPENWRT }}-${{ github.run_id }}
+          restore-keys: work-${{ env.OPENWRT }}-
+      - name: Build firmware
+        # the version stamp is this repository's tag (the same numbers as the Beryl 7's)
+        run: |
+          [ "$GITHUB_REF_TYPE" = tag ] && export RELEASE="$GITHUB_REF_NAME"
+          bash src/ci/build.sh
+      - name: Save build cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: src/work
+          key: work-${{ env.OPENWRT }}-${{ github.run_id }}
+      - name: Upload the build log (failed builds)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-${{ github.run_number }}
+          path: src/out/build.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slate7pro-neophoenix-${{ github.run_number }}
+          path: |
+            src/out/*.bin
+            src/out/SHA256SUMS
+            src/out/RELEASE
+            src/out/OPENWRT
+            src/out/*.manifest
+            src/out/packages/
+          if-no-files-found: error
+      - name: Draft release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(cut -d' ' -f1 src/out/SHA256SUMS)
+          git fetch -q --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          changes=$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME")
+          sed -e "s|__SHA256__|$sha|" -e "s|__OPENWRT__|$(cat src/out/OPENWRT)|" docs/release-notes.md > notes.md
+          awk -v c="${changes:-See the commit history.}" '{ if ($0 == "__CHANGES__") print c; else print }' notes.md > notes2.md
+          gh release create "$GITHUB_REF_NAME" --draft --title "NeoPhoenix $GITHUB_REF_NAME for the Slate 7 Pro (GL-BE10000)" \
+            --notes-file notes2.md src/out/slate7pro-neophoenix-sysupgrade.bin src/out/SHA256SUMS
+
+  # the web UI and backends on OpenWrt x86-64 in QEMU, as for the Beryl 7
+  smoke:
+    needs: firmware
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Source
+        run: echo "SOURCE_REF=$(tr -d '[:space:]' < SOURCE)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v5
+        with:
+          repository: misal1337/gl-mt3600be-openwrt
+          ref: ${{ env.SOURCE_REF }}
+          path: src
+      - uses: actions/download-artifact@v4
+        with:
+          name: slate7pro-neophoenix-${{ github.run_number }}
+          path: art
+      - name: KVM and QEMU
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm || true
+          sudo grep -rl packages.microsoft.com /etc/apt/sources.list.d | xargs -r sudo rm -f; printf 'Acquire::Retries "4";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' | sudo tee /etc/apt/apt.conf.d/99ci >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-x86 >/dev/null
+      - name: Smoke test
+        run: cd src && bash ci/smoke.sh ../art/packages
