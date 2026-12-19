@@ -34,7 +34,8 @@ From GL.iNet's firmware, either:
 
 After about 3 minutes, open **https://192.168.8.1** (accept the certificate
 warning: the certificate is made by the router itself). The setup wizard asks for
-a root password first. The touchscreen stays dark with NeoPhoenix for now.
+a root password first. The touchscreen should show its
+pages about a minute after the start.
 
 ## Going back to GL.iNet firmware
 

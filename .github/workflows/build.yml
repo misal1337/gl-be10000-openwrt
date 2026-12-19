@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
 env:
-  OPENWRT: "25.12.6"
+  OPENWRT: "25.12-SNAPSHOT"
   DEVICE: slate7pro
 jobs:
   firmware:
