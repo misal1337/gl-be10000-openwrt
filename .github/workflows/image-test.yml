@@ -1,0 +1,38 @@
+name: image test
+# only the Slate 7 Pro's image step (profile, device tree, kernel file), with
+# OpenWrt's own packages: minutes instead of the full build's hour
+on:
+  workflow_dispatch:
+  push:
+    branches: [ image-test ]
+permissions:
+  contents: read
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: misal1337/gl-mt3600be-openwrt
+          ref: slate7pro-2.11
+          path: src
+      - name: Image
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq; sudo apt-get install -y -qq zstd gawk device-tree-compiler >/dev/null
+          B=https://downloads.openwrt.org/releases/25.12-SNAPSHOT/targets/mediatek/filogic
+          mkdir w; cd w
+          curl -sf $B/sha256sums | grep -E 'openwrt-(sdk|imagebuilder)-' > sums
+          for f in $(sed 's/.*\*//' sums); do curl -sfO $B/$f; done
+          sha256sum -c sums
+          for f in *.tar.zst; do tar --zstd -xf $f; done
+          export IB=$(ls -d $PWD/openwrt-imagebuilder-*/) SDK=$(ls -d $PWD/openwrt-sdk-*/) WORK=$PWD
+          IB=${IB%/} SDK=${SDK%/}
+          bash ../src/devices/slate7pro/profile.sh
+          # the same recipe on the Beryl 7's file, to compare with OpenWrt's own
+          KD=$(ls -d $IB/build_dir/target-*/linux-mediatek_filogic)
+          $IB/staging_dir/host/bin/mkimage -l $KD/glinet_gl-mt3600be-kernel.bin
+          cd $IB; make image PROFILE=glinet_gl-be10000 PACKAGES=kmod-spi-dev BIN_DIR=$WORK/image 2>&1 | tail -n 25
+          ls -l $WORK/image
+          bash $GITHUB_WORKSPACE/src/devices/slate7pro/check-image.sh $WORK/image/*squashfs-sysupgrade.bin
