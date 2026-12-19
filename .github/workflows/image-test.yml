@@ -33,6 +33,6 @@ jobs:
           # the same recipe on the Beryl 7's file, to compare with OpenWrt's own
           KD=$(ls -d $IB/build_dir/target-*/linux-mediatek_filogic)
           $IB/staging_dir/host/bin/mkimage -l $KD/glinet_gl-mt3600be-kernel.bin
-          cd $IB; make image PROFILE=glinet_gl-be10000 PACKAGES=kmod-spi-dev BIN_DIR=$WORK/image 2>&1 | tail -n 25
+          cd $IB; env -u IB -u SDK -u WORK make image PROFILE=glinet_gl-be10000 PACKAGES=kmod-spi-dev BIN_DIR="$WORK/image" 2>&1 | tail -n 25
           ls -l $WORK/image
           bash $GITHUB_WORKSPACE/src/devices/slate7pro/check-image.sh $WORK/image/*squashfs-sysupgrade.bin
