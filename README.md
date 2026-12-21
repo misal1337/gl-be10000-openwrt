@@ -10,9 +10,9 @@
 > - Before you start, read [how to recover the router](docs/recovery.md) and download GL.iNet's own firmware, so you can go back.
 > - Please report what works and what does not in [Issues](../../issues).
 
-**[Download NeoPhoenix 2.18 for the Slate 7 Pro](https://github.com/misal1337/gl-be10000-openwrt/releases/download/v2.18/slate7pro-neophoenix-sysupgrade.bin)** (28 MB, pre-release)
+**[Download NeoPhoenix 2.19 for the Slate 7 Pro](https://github.com/misal1337/gl-be10000-openwrt/releases/download/v2.19/slate7pro-neophoenix-sysupgrade.bin)** (28 MB, pre-release)
 
-[Release notes and SHA-256](https://github.com/misal1337/gl-be10000-openwrt/releases/tag/v2.18) · [How to install](#install) · [All releases](https://github.com/misal1337/gl-be10000-openwrt/releases)
+[Release notes and SHA-256](https://github.com/misal1337/gl-be10000-openwrt/releases/tag/v2.19) · [How to install](#install) · [All releases](https://github.com/misal1337/gl-be10000-openwrt/releases)
 
 Open-source firmware for the **GL.iNet Slate 7 Pro (GL-BE10000)** travel router: OpenWrt with a clean, familiar web interface. No GL.iNet software and no cloud services: the router contacts only what you turn on. Free, with updates from this page's releases.
 
