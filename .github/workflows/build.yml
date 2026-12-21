@@ -16,7 +16,7 @@ permissions:
   contents: write
   actions: read
 env:
-  OPENWRT: "25.12-SNAPSHOT"
+  OPENWRT: "25.12.7"
   DEVICE: slate7pro
 jobs:
   check:
