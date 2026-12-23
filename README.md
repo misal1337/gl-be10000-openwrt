@@ -10,9 +10,9 @@
 > - Before you start, read [how to recover the router](docs/recovery.md) and download GL.iNet's own firmware, so you can go back.
 > - Please report what works and what does not in [Issues](../../issues).
 
-**[Download NeoPhoenix 2.23 for the Slate 7 Pro](https://github.com/misal1337/gl-be10000-openwrt/releases/download/v2.23/slate7pro-neophoenix-sysupgrade.bin)** (28 MB, pre-release)
+**[Download NeoPhoenix 3.0 for the Slate 7 Pro](https://github.com/misal1337/gl-be10000-openwrt/releases/download/v3.0/slate7pro-neophoenix-sysupgrade.bin)** (28 MB, pre-release)
 
-[Release notes and SHA-256](https://github.com/misal1337/gl-be10000-openwrt/releases/tag/v2.23) · [How to install](#install) · [All releases](https://github.com/misal1337/gl-be10000-openwrt/releases)
+[Release notes and SHA-256](https://github.com/misal1337/gl-be10000-openwrt/releases/tag/v3.0) · [How to install](#install) · [All releases](https://github.com/misal1337/gl-be10000-openwrt/releases)
 
 Open-source firmware for the **GL.iNet Slate 7 Pro (GL-BE10000)** travel router: OpenWrt with a clean, familiar web interface. No GL.iNet software and no cloud services: the router contacts only what you turn on. Free, with updates from this page's releases.
 
@@ -49,7 +49,7 @@ The Slate 7 Pro has the Beryl 7's processor and ports, so it runs the same NeoPh
 - **Hotel Wi-Fi repeater** with captive-portal login pages, shared with every device; saved networks join automatically
 - **Internet over USB**: Android and iPhone tethering, 4G/5G modems and sticks of any maker, with their model, band, signal and USB link speed shown
 - **USB Ethernet adapters** (1G to 10G: Realtek, ASIX, Aquantia and more) become extra LAN ports when plugged in
-- **Gateway Ports**: each port coloured by its link speed, with its chipset and a speed setting (Auto, or a maximum)
+- **Gateway Ports**: each port coloured by its link speed, with its chipset, a speed setting (Auto, or a maximum), and its role: the WAN port can serve the LAN while the Internet comes by the repeater or USB, and gets its WAN settings back afterwards
 - **IPv6 Passthrough** on by default, hardware NAT (PPPoE included), Detect MTU, Smart Queues
 - **Router Mode**: Access Point or DMZ
 - **Zapret Unblocking**: opens sites a provider blocks by name, with no VPN and at full speed
