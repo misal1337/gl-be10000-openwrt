@@ -1,6 +1,6 @@
 # NeoPhoenix for the Slate 7 Pro
 
-> **Slate 7 Pro (GL-BE10000)** firmware. Have a **Beryl 7 (GL-MT3600BE)** or **Beryl AX (GL-MT3000)**? Use [NeoPhoenix for the Beryl 7](https://github.com/misal1337/gl-mt3600be-openwrt) or [for the Beryl AX](https://github.com/misal1337/gl-mt3000-openwrt) instead: the images are not interchangeable.
+> **Slate 7 Pro (GL-BE10000)** firmware. NeoPhoenix for the other routers: [Beryl 7 (GL-MT3600BE)](https://github.com/misal1337/gl-mt3600be-openwrt), [Beryl AX (GL-MT3000)](https://github.com/misal1337/gl-mt3000-openwrt) and [Flint 2 (GL-MT6000)](https://github.com/misal1337/gl-mt6000-openwrt). The images are not interchangeable.
 
 > [!WARNING]
 > **Disclaimer: this firmware has not been tested on a real Slate 7 Pro yet.** It is built and checked automatically, but nobody has started it on the router. Wi-Fi, the touchscreen, the fan or the ports may not work, and the router may not start.
