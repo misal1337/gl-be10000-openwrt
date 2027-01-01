@@ -3,7 +3,7 @@
 > **Slate 7 Pro (GL-BE10000)** firmware. NeoPhoenix for the other routers: [Beryl 7 (GL-MT3600BE)](https://github.com/misal1337/gl-mt3600be-openwrt), [Beryl AX (GL-MT3000)](https://github.com/misal1337/gl-mt3000-openwrt) and [Flint 2 (GL-MT6000)](https://github.com/misal1337/gl-mt6000-openwrt). The images are not interchangeable.
 
 > [!NOTE]
-> **Tested on one Slate 7 Pro so far; not everything has been checked.** 3.14 is the first full release for this router.
+> **Tested on one Slate 7 Pro so far**: see [what is tested and what is not](#tested-so-far). 3.14 is the first full release for this router.
 >
 > - You install it at your own risk, without any warranty. It may affect GL.iNet's warranty.
 > - Before you start, read [how to recover the router](docs/recovery.md) and download GL.iNet's own firmware, so you can go back.
@@ -30,6 +30,23 @@ The Slate 7 Pro has the Beryl 7's processor and ports, so it runs the same NeoPh
 
 ### Not yet
 - Wi-Fi 7 Multi-Link Operation (MLO) is not set up by the web interface
+
+## Tested so far
+
+On one Slate 7 Pro, with NeoPhoenix 3.13 and 3.14:
+
+| Tested, works | Not tested yet |
+|---|---|
+| Installing from GL.iNet's web interface (firmware 4.8.8), with **Keep Settings** off | Installing, or going back to GL.iNet's firmware, with the U-Boot recovery page |
+| Updating from 3.13 to 3.14 with all settings kept | A real 4G/5G modem (its touchscreen page was only tried with a simulated one) |
+| An image for another router (Beryl 7, Flint 2) is refused | USB drives and USB Ethernet adapters |
+| Wi-Fi: all three bands (2.4, 5 and 6 GHz) start | Wi-Fi speed and range compared with GL.iNet's firmware |
+| WAN and LAN ports link at 2.5G | Full speed through the WAN and LAN ports |
+| Touchscreen: display, touch and its pages | The touchscreen during a real failover |
+| WireGuard and AmneziaWG VPNs, Tailscale | OpenVPN and ZeroTier on this router |
+| The fan runs, with normal temperatures | The side switch; Repeater priorities with real networks |
+
+Tried something from the right column? Tell us in [Issues](../../issues), whether it worked or not.
 
 ## Touchscreen
 
@@ -118,7 +135,7 @@ If the screen stays dark or touch does not work, the router still works: please 
 
 1. Download `slate7pro-neophoenix-sysupgrade.bin` from [Releases](../../releases) and check its SHA-256.
 2. Note the Wi-Fi signal and speed you get with GL.iNet's firmware at one or two places, to compare.
-3. Install it with GL.iNet's recovery page, or from GL.iNet's web interface with **Keep Settings** off: [docs/recovery.md](docs/recovery.md).
+3. Install it from GL.iNet's web interface (System > Upgrade > Local Upgrade) with **Keep Settings** off, or with the U-Boot recovery page if that refuses the file: [docs/recovery.md](docs/recovery.md).
 4. Open **https://192.168.8.1** and set a password.
 
 Later releases install from the dashboard.

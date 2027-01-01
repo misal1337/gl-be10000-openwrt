@@ -1,6 +1,6 @@
 # GL.iNet Slate 7 Pro (GL-BE10000): installing, recovery, going back to GL.iNet firmware
 
-> These steps follow [GL.iNet's own recovery guide](https://docs.gl-inet.com/router/en/4/faq/debrick/). They have not been tried with NeoPhoenix on a Slate 7 Pro yet: if something differs on your router, please tell us in [Issues](../../../issues).
+> These steps follow [GL.iNet's own recovery guide](https://docs.gl-inet.com/router/en/4/faq/debrick/). Installing from GL.iNet's web interface has been done on a real Slate 7 Pro (GL.iNet firmware 4.8.8). The U-Boot recovery page has not been tried with NeoPhoenix on this router yet: if something differs on yours, please tell us in [Issues](../../../issues).
 
 Nothing here needs the case opened or a serial (UART) cable. The Slate 7 Pro has a
 recovery web page in its bootloader (U-Boot), and neither this firmware nor
@@ -28,7 +28,7 @@ GL.iNet's overwrites that bootloader: OpenWrt marks the bootloader and Factory
 ## Installing this firmware
 
 From GL.iNet's firmware, either:
-- **GL.iNet's web interface** > System > Upgrade > Local Upgrade with
+- **GL.iNet's web interface** (tested) > System > Upgrade > Local Upgrade with
   `slate7pro-neophoenix-sysupgrade.bin`, **with "Keep Settings" turned off**;
 - **or the U-Boot page** above, if GL.iNet's page refuses the file.
 
