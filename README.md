@@ -33,17 +33,18 @@ The Slate 7 Pro has the Beryl 7's processor and ports, so it runs the same NeoPh
 
 ## Tested so far
 
-On one Slate 7 Pro, with NeoPhoenix 3.13 and 3.14:
+On one Slate 7 Pro, with NeoPhoenix 3.13 to 3.18:
 
 | Tested, works | Not tested yet |
 |---|---|
 | Installing from GL.iNet's web interface (firmware 4.8.8), with **Keep Settings** off | Installing, or going back to GL.iNet's firmware, with the U-Boot recovery page |
-| Updating from 3.13 to 3.14 with all settings kept | A real 4G/5G modem (its touchscreen page was only tried with a simulated one) |
+| Updating with all settings kept, and from 3.18 on with Flows, usage and graphs too | A real 4G/5G modem (its touchscreen page was only tried with a simulated one) |
 | An image for another router (Beryl 7, Flint 2) is refused | USB drives and USB Ethernet adapters |
 | Wi-Fi: all three bands (2.4, 5 and 6 GHz) start | Wi-Fi speed and range compared with GL.iNet's firmware |
 | WAN and LAN ports link at 2.5G | Full speed through the WAN and LAN ports |
-| Touchscreen: display, touch and its pages | The touchscreen during a real failover |
-| WireGuard and AmneziaWG VPNs, Tailscale | OpenVPN and ZeroTier on this router |
+| Touchscreen: display, touch and its pages, and 40 minutes of changing pages with steady memory | The touchscreen during a real failover |
+| WireGuard and AmneziaWG VPNs: six, one at a time with all traffic, no leaks found; Kill Switch; Tailscale | OpenVPN and ZeroTier on this router |
+| Repeater on a 6 GHz network (320 MHz), back in under a minute after a restart | Failover with the WAN cable unplugged |
 | The fan runs, with normal temperatures | The side switch; Repeater priorities with real networks |
 
 Tried something from the right column? Tell us in [Issues](../../issues), whether it worked or not.
