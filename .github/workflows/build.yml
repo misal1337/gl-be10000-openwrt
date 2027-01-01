@@ -3,13 +3,13 @@ name: build
 # (one source, one image per router): SOURCE names its branch or tag.
 # Started by hand on main, so the build cache is saved where every later build can
 # use it (a tag's cache is for that tag alone). With "release" it also makes a
-# draft pre-release for the tag v<VERSION>, which must exist and carries the
-# changelog (the routers' updater skips pre-releases).
+# draft release for the tag v<VERSION>, which must exist and carries the
+# changelog.
 on:
   workflow_dispatch:
     inputs:
       release:
-        description: "Make a draft pre-release for the tag v<VERSION>"
+        description: "Make a draft release for the tag v<VERSION>"
         type: boolean
         default: false
 permissions:
@@ -118,7 +118,7 @@ jobs:
             src/out/*.manifest
             src/out/packages/
           if-no-files-found: error
-      - name: Draft pre-release
+      - name: Draft release
         if: inputs.release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -129,7 +129,7 @@ jobs:
           changes=$(git tag -l --format='%(contents)' "$tag")
           sed -e "s|__SHA256__|$sha|" -e "s|__OPENWRT__|$(cat src/out/OPENWRT)|" docs/release-notes.md > notes.md
           awk -v c="${changes:-See the commit history.}" '{ if ($0 == "__CHANGES__") print c; else print }' notes.md > notes2.md
-          gh release create "$tag" --draft --prerelease --title "NeoPhoenix $tag for the Slate 7 Pro (GL-BE10000)" \
+          gh release create "$tag" --draft --title "NeoPhoenix $tag for the Slate 7 Pro (GL-BE10000)" \
             --notes-file notes2.md src/out/slate7pro-neophoenix-sysupgrade.bin src/out/SHA256SUMS
 
   # the web UI and backends on OpenWrt x86-64 in QEMU, as for the Beryl 7

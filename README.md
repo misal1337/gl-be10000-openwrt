@@ -2,17 +2,16 @@
 
 > **Slate 7 Pro (GL-BE10000)** firmware. NeoPhoenix for the other routers: [Beryl 7 (GL-MT3600BE)](https://github.com/misal1337/gl-mt3600be-openwrt), [Beryl AX (GL-MT3000)](https://github.com/misal1337/gl-mt3000-openwrt) and [Flint 2 (GL-MT6000)](https://github.com/misal1337/gl-mt6000-openwrt). The images are not interchangeable.
 
-> [!WARNING]
-> **Disclaimer: this firmware has not been tested on a real Slate 7 Pro yet.** It is built and checked automatically, but nobody has started it on the router. Wi-Fi, the touchscreen, the fan or the ports may not work, and the router may not start.
+> [!NOTE]
+> **Tested on one Slate 7 Pro so far; not everything has been checked.** 3.14 is the first full release for this router.
 >
-> - **You install it at your own risk**, without any warranty. It may affect GL.iNet's warranty.
-> - Do not install it on a router you depend on.
+> - You install it at your own risk, without any warranty. It may affect GL.iNet's warranty.
 > - Before you start, read [how to recover the router](docs/recovery.md) and download GL.iNet's own firmware, so you can go back.
-> - Please report what works and what does not in [Issues](../../issues).
+> - Please report what does not work in [Issues](../../issues).
 
-**[Download NeoPhoenix 3.13 for the Slate 7 Pro](https://github.com/misal1337/gl-be10000-openwrt/releases/download/v3.13/slate7pro-neophoenix-sysupgrade.bin)** (29 MB, pre-release)
+**[Download NeoPhoenix 3.14 for the Slate 7 Pro](https://github.com/misal1337/gl-be10000-openwrt/releases/download/v3.14/slate7pro-neophoenix-sysupgrade.bin)** (29 MB)
 
-[Release notes and SHA-256](https://github.com/misal1337/gl-be10000-openwrt/releases/tag/v3.13) · [How to install](#install) · [All releases](https://github.com/misal1337/gl-be10000-openwrt/releases)
+[Release notes and SHA-256](https://github.com/misal1337/gl-be10000-openwrt/releases/tag/v3.14) · [How to install](#install) · [All releases](https://github.com/misal1337/gl-be10000-openwrt/releases)
 
 Open-source firmware for the **GL.iNet Slate 7 Pro (GL-BE10000)** travel router: OpenWrt with a clean, familiar web interface. No GL.iNet software and no cloud services: the router contacts only what you turn on. Free, with updates from this page's releases.
 
@@ -24,14 +23,46 @@ Open-source firmware for the **GL.iNet Slate 7 Pro (GL-BE10000)** travel router:
 
 The Slate 7 Pro has the Beryl 7's processor and ports, so it runs the same NeoPhoenix, plus:
 
-- **The touchscreen** shows traffic, Wi-Fi with QR codes, clients, interfaces, ports and system pages, from [blogic's glinet-panel-ui](https://github.com/blogic/glinet-panel-ui). OpenWrt 25.12 has no driver for this screen, so NeoPhoenix drives it itself. If it stays dark or touch is wrong, the router still works: please open an issue with the output of `logread | grep neophoenix-panel`. To turn it off: `/etc/init.d/neophoenix-panel disable; /etc/init.d/neophoenix-panel stop`.
+- **The touchscreen**, with your connections, VPNs and Tailscale on it: see [Touchscreen](#touchscreen)
 - **6 GHz Wi-Fi**. After installing, the networks are **"Slate 2.4G"**, **"Slate 5.0G"** and **"Slate 6G"**, without a password (6 GHz uses Enhanced Open, which is encrypted). Set a password after logging in.
 - **2.5G WAN and 2.5G LAN**, and the **USB-C 3.0 port** for 4G/5G modems, phone tethering, USB Ethernet adapters and drives
 - The fan follows the router's temperature
 
 ### Not yet
-- NeoPhoenix's own pages (ISP logos, VPN status) on the touchscreen
 - Wi-Fi 7 Multi-Link Operation (MLO) is not set up by the web interface
+
+## Touchscreen
+
+<table>
+<tr><td align="center"><img src="docs/touchscreen/dashboard.png" width="260" alt="Dashboard"><br><sub>Dashboard</sub></td><td align="center"><img src="docs/touchscreen/vpn.png" width="260" alt="VPN"><br><sub>VPN</sub></td><td align="center"><img src="docs/touchscreen/tailscale.png" width="260" alt="Tailscale"><br><sub>Tailscale</sub></td></tr>
+<tr><td align="center"><img src="docs/touchscreen/standby.png" width="260" alt="Standby clock"><br><sub>Standby clock</sub></td><td align="center"><img src="docs/touchscreen/dashboard-light.png" width="260" alt="Dashboard with one connection"><br><sub>Dashboard with one connection</sub></td><td align="center"><img src="docs/touchscreen/wifi.png" width="260" alt="Wi-Fi"><br><sub>Wi-Fi</sub></td></tr>
+<tr><td align="center"><img src="docs/touchscreen/exit-node.png" width="260" alt="Tailscale exit node"><br><sub>Tailscale exit node</sub></td><td align="center"><img src="docs/touchscreen/brightness.png" width="260" alt="Brightness and theme"><br><sub>Brightness and theme</sub></td><td align="center"><img src="docs/touchscreen/standby-light.png" width="260" alt="Standby clock, light theme"><br><sub>Standby clock, light theme</sub></td></tr>
+</table>
+
+<sub>Sample data: the providers, names and addresses are made up.</sub>
+
+- **Dashboard**: time, date and up to three Internet connections with the provider's name and logo. Tap one for its IPv4, IPv6, DNS and uptime. A VPN in use is shown next to them, with a switch to turn it off.
+- **Standby clock**: time, date, traffic, and the logo of what carries it: your VPN, or the provider in use. It follows a failover, and a red globe means no Internet.
+- **VPN**: switch between up to five VPNs, the ones you pin on the VPN page of the web interface
+- **Tailscale**: on or off, its addresses, the home relay, and the exit node to use
+- **Wi-Fi**: each network on or off, and QR codes to join
+- **5G Modem**: with a supported 4G/5G modem connected, its model, network, band and signal. Without one, the page is not there.
+- **More pages**: traffic, radios, interfaces, ports, system and restart
+- **Dark and light theme**, and **Blur IPs** for the screen, on the Brightness page. Blur IPs on the Display is also in the web interface's user menu.
+
+### Using it
+
+| To | Do this |
+|---|---|
+| Change the page | Swipe left or right |
+| Show the standby clock | Tap the time or date on the dashboard, or the title at the top of any other page (or its padlock). It also comes by itself after 10 minutes without a touch. |
+| Leave the standby clock | Tap once, or swipe left |
+| Turn the screen off | Tap the standby clock three times |
+| Turn it on again | Tap three times |
+
+**Screen Night Mode** turns the screen off at night, from 23:00 to 06:00 or at the times you choose: Settings > Management > Schedules in the web interface. It is off until you turn it on. At night a tap wakes the screen, and it goes dark again 5 minutes after the last touch.
+
+If the screen stays dark or touch does not work, the router still works: please open an issue with the output of `logread | grep neophoenix-panel`. The screen's software is based on [blogic's glinet-panel-ui](https://github.com/blogic/glinet-panel-ui).
 
 ## Features
 
@@ -90,7 +121,7 @@ The Slate 7 Pro has the Beryl 7's processor and ports, so it runs the same NeoPh
 3. Install it with GL.iNet's recovery page, or from GL.iNet's web interface with **Keep Settings** off: [docs/recovery.md](docs/recovery.md).
 4. Open **https://192.168.8.1** and set a password.
 
-Later releases install from the dashboard (pre-releases are not offered there).
+Later releases install from the dashboard.
 
 ## How this repository works
 
