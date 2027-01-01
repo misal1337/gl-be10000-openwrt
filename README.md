@@ -146,6 +146,10 @@ NeoPhoenix has one source, in the [Beryl 7 repository](https://github.com/misal1
 
 OpenWrt 25.12 does not support the Slate 7 Pro yet (OpenWrt's development version does). The build adds the router's description from OpenWrt's development version to the 25.12 build tools.
 
+## Support this project
+
+NeoPhoenix is free and stays free. If it is useful to you, you can [buy me a coffee with PayPal](https://www.paypal.com/paypalme/misal1337). Donations are optional and unlock nothing extra.
+
 ## Credits
 
 The web interface is based on Cortex from [g2425g-openwrt](https://github.com/dtechterminal/g2425g-openwrt) (GPL-2.0). Built on [OpenWrt](https://openwrt.org); the Slate 7 Pro's device tree is OpenWrt's. Licensed under GPL-2.0. "Slate" is a GL.iNet product name, used only to identify the hardware; not affiliated with GL.iNet, Tailscale, Amnezia or any ISP. Logo: [Phoenix logo concept](https://www.magnific.com/free-vector/phoenix-logo-concept_7335796.htm), designed by Freepik.
