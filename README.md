@@ -9,9 +9,9 @@
 > - Before you start, read [how to recover the router](docs/recovery.md) and download GL.iNet's own firmware, so you can go back.
 > - Please report what does not work in [Issues](../../issues).
 
-**[Download NeoPhoenix 3.18 for the Slate 7 Pro](https://github.com/misal1337/gl-be10000-openwrt/releases/download/v3.18/slate7pro-neophoenix-sysupgrade.bin)** (29 MB)
+**[Download NeoPhoenix 4.0 for the Slate 7 Pro](https://github.com/misal1337/gl-be10000-openwrt/releases/download/v4.0/slate7pro-neophoenix-sysupgrade.bin)** (29 MB)
 
-[Release notes and SHA-256](https://github.com/misal1337/gl-be10000-openwrt/releases/tag/v3.18) · [How to install](#install) · [All releases](https://github.com/misal1337/gl-be10000-openwrt/releases)
+[Release notes and SHA-256](https://github.com/misal1337/gl-be10000-openwrt/releases/tag/v4.0) · [How to install](#install) · [All releases](https://github.com/misal1337/gl-be10000-openwrt/releases)
 
 Open-source firmware for the **GL.iNet Slate 7 Pro (GL-BE10000)** travel router: OpenWrt with a clean, familiar web interface. No GL.iNet software and no cloud services: the router contacts only what you turn on. Free, with updates from this page's releases.
 
@@ -38,14 +38,14 @@ On one Slate 7 Pro, with NeoPhoenix 3.13 to 3.18:
 | Tested, works | Not tested yet |
 |---|---|
 | Installing from GL.iNet's web interface (firmware 4.8.8), with **Keep Settings** off | Installing, or going back to GL.iNet's firmware, with the U-Boot recovery page |
-| Updating with all settings kept, and from 3.18 on with Flows, usage and graphs too | A real 4G/5G modem (its touchscreen page was only tried with a simulated one) |
+| Updating with all settings kept, and from 3.18 on with Flows, usage and graphs too | 4G/5G modems other than the RM520N-GL |
 | An image for another router (Beryl 7, Flint 2) is refused | USB drives and USB Ethernet adapters |
 | Wi-Fi: all three bands (2.4, 5 and 6 GHz) start | Wi-Fi speed and range compared with GL.iNet's firmware |
 | WAN and LAN ports link at 2.5G | Full speed through the WAN and LAN ports |
 | Touchscreen: display, touch and its pages, and 40 minutes of changing pages with steady memory | The touchscreen during a real failover |
 | WireGuard and AmneziaWG VPNs: six, one at a time with all traffic, no leaks found; Kill Switch; Tailscale | OpenVPN and ZeroTier on this router |
 | Repeater on a 6 GHz network (320 MHz), back in under a minute after a restart | Failover with the WAN cable unplugged |
-| The fan runs, with normal temperatures | The side switch; Repeater priorities with real networks |
+| A 5G modem by USB (RM520N-GL), with its signal on the web page and the touchscreen; the fan runs, with normal temperatures | The side switch; Repeater priorities with real networks |
 
 Tried something from the right column? Tell us in [Issues](../../issues), whether it worked or not.
 
@@ -54,7 +54,7 @@ Tried something from the right column? Tell us in [Issues](../../issues), whethe
 <table>
 <tr><td align="center"><img src="docs/touchscreen/dashboard.png" width="260" alt="Dashboard"><br><sub>Dashboard</sub></td><td align="center"><img src="docs/touchscreen/vpn.png" width="260" alt="VPN"><br><sub>VPN</sub></td><td align="center"><img src="docs/touchscreen/tailscale.png" width="260" alt="Tailscale"><br><sub>Tailscale</sub></td></tr>
 <tr><td align="center"><img src="docs/touchscreen/standby.png" width="260" alt="Standby clock"><br><sub>Standby clock</sub></td><td align="center"><img src="docs/touchscreen/dashboard-light.png" width="260" alt="Dashboard with one connection"><br><sub>Dashboard with one connection</sub></td><td align="center"><img src="docs/touchscreen/wifi.png" width="260" alt="Wi-Fi"><br><sub>Wi-Fi</sub></td></tr>
-<tr><td align="center"><img src="docs/touchscreen/exit-node.png" width="260" alt="Tailscale exit node"><br><sub>Tailscale exit node</sub></td><td align="center"><img src="docs/touchscreen/brightness.png" width="260" alt="Brightness and theme"><br><sub>Brightness and theme</sub></td><td align="center"><img src="docs/touchscreen/standby-light.png" width="260" alt="Standby clock, light theme"><br><sub>Standby clock, light theme</sub></td></tr>
+<tr><td align="center"><img src="docs/touchscreen/interfaces.png" width="260" alt="Interfaces"><br><sub>Interfaces</sub></td><td align="center"><img src="docs/touchscreen/brightness.png" width="260" alt="Brightness and theme"><br><sub>Brightness and theme</sub></td><td align="center"><img src="docs/touchscreen/standby-light.png" width="260" alt="Standby clock, light theme"><br><sub>Standby clock, light theme</sub></td></tr>
 </table>
 
 <sub>Sample data: the providers, names and addresses are made up.</sub>
