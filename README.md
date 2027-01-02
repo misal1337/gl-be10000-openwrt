@@ -33,7 +33,7 @@ The Slate 7 Pro has the Beryl 7's processor and ports, so it runs the same NeoPh
 
 ## Tested so far
 
-On one Slate 7 Pro, with NeoPhoenix 3.13 to 3.18:
+On one Slate 7 Pro, with NeoPhoenix 3.13 to 4.0:
 
 | Tested, works | Not tested yet |
 |---|---|
